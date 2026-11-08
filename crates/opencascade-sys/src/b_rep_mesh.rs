@@ -13,6 +13,12 @@ mod inner {
             shape: &TopoDS_Shape,
             deflection: f64,
         ) -> UniquePtr<BRepMesh_IncrementalMesh>;
+        fn IncrementalMesh_new_angle(
+            shape: &TopoDS_Shape,
+            linear: f64,
+            angular: f64,
+            relative: bool,
+        ) -> UniquePtr<BRepMesh_IncrementalMesh>;
         fn Shape(self: &BRepMesh_IncrementalMesh) -> &TopoDS_Shape;
         fn IsDone(self: &BRepMesh_IncrementalMesh) -> bool;
     }
