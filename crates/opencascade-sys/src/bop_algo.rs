@@ -15,5 +15,7 @@ mod inner {
         include!("opencascade-sys/include/bop_algo.hxx");
 
         type BOPAlgo_GlueEnum;
+
+        fn BOPAlgo_Options_SetParallelMode(flag: bool);
     }
 }

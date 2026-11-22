@@ -10,6 +10,23 @@ const INCLUDE_DIR: &str = "include";
 /// OCCT's text machinery against. OCCT only ever links a prebuilt FreeType, so
 /// one has to be built here first.
 pub const FREETYPE_DIR_ENV: &str = "OCCT_FREETYPE_DIR";
+pub const TBB_DIR_ENV: &str = "OCCT_TBB_DIR";
+
+pub fn tbb_path() -> Option<PathBuf> {
+    if let Ok(dir) = var(TBB_DIR_ENV) {
+        let path = PathBuf::from(dir);
+        if path.join("lib").is_dir() {
+            return Some(path);
+        }
+    }
+    for candidate in ["/opt/homebrew/opt/tbb", "/usr/local/opt/tbb"] {
+        let path = PathBuf::from(candidate);
+        if path.join("lib").is_dir() {
+            return Some(path);
+        }
+    }
+    None
+}
 
 /// Get the path to the OCCT library installation directory to be
 /// used in build scripts.
@@ -110,7 +127,8 @@ pub fn build_occt() {
     let freetype = build_freetype();
     let freetype_include = freetype.join("include").join("freetype2");
     let freetype_library = freetype_archive(&freetype);
-    cmake::Config::new(Path::new(env!("OCCT_SRC_DIR")))
+    let mut cmake = cmake::Config::new(Path::new(env!("OCCT_SRC_DIR")));
+    cmake
         .define("BUILD_LIBRARY_TYPE", "Static")
         .define("BUILD_MODULE_ApplicationFramework", "FALSE")
         .define("BUILD_MODULE_Draw", "FALSE")
@@ -131,8 +149,13 @@ pub fn build_occt() {
         .define("USE_GLES2", "FALSE")
         .define("USE_OPENGL", "FALSE")
         .define("USE_OPENVR", "FALSE")
-        .define("USE_RAPIDJSON", "FALSE")
-        .define("USE_TBB", "FALSE")
+        .define("USE_RAPIDJSON", "FALSE");
+    if let Some(tbb) = tbb_path() {
+        cmake.define("USE_TBB", "TRUE").define("3RDPARTY_TBB_DIR", tbb);
+    } else {
+        cmake.define("USE_TBB", "FALSE");
+    }
+    cmake
         .define("USE_TCL", "FALSE")
         .define("USE_TK", "FALSE")
         .define("USE_VTK", "FALSE")

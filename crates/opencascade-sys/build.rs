@@ -141,11 +141,23 @@ impl OcctConfig {
         #[cfg(feature = "builtin")]
         {
             println!("cargo:rerun-if-env-changed={}", occt_sys::FREETYPE_DIR_ENV);
+            println!("cargo:rerun-if-env-changed={}", occt_sys::TBB_DIR_ENV);
             occt_sys::build_occt();
             std::env::set_var("DEP_OCCT_ROOT", occt_sys::occt_path().as_os_str());
             let freetype = occt_sys::freetype_path();
             println!("cargo:rustc-link-search=native={}", freetype.join("lib").to_str().unwrap());
             println!("cargo:rustc-link-lib=static=freetype");
+            if let Some(tbb) = occt_sys::tbb_path() {
+                let lib_dir = tbb.join("lib");
+                println!("cargo:rustc-link-search=native={}", lib_dir.to_str().unwrap());
+                if lib_dir.join("libtbb.a").is_file() && lib_dir.join("libtbbmalloc.a").is_file() {
+                    println!("cargo:rustc-link-lib=static=tbb");
+                    println!("cargo:rustc-link-lib=static=tbbmalloc");
+                } else {
+                    println!("cargo:rustc-link-lib=dylib=tbb");
+                    println!("cargo:rustc-link-lib=dylib=tbbmalloc");
+                }
+            }
         }
 
         let dst =
