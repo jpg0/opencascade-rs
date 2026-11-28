@@ -25,6 +25,7 @@ mod inner {
             scale: bool,
         );
         pub fn Perform(self: Pin<&mut GeomAPI_Interpolate>);
+        pub fn IsDone(self: &GeomAPI_Interpolate) -> bool;
         pub fn GeomAPI_Interpolate_Curve(
             interpolate: &GeomAPI_Interpolate,
         ) -> UniquePtr<Handle_Geom_BSplineCurve>;

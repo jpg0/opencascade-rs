@@ -16,7 +16,12 @@ mod inner {
         type TopoDS_Shape = crate::topo_ds::TopoDS_Shape;
         type TopoDS_Face = crate::topo_ds::TopoDS_Face;
         type TopoDS_Wire = crate::topo_ds::TopoDS_Wire;
+        type TopoDS_Vertex = crate::topo_ds::TopoDS_Vertex;
+        type gp_Ax2 = crate::gp::gp_Ax2;
+        type gp_Dir = crate::gp::gp_Dir;
+        type BRepBuilderAPI_TransitionMode = crate::b_rep_builder_api::BRepBuilderAPI_TransitionMode;
         type GeomAbs_JoinType = crate::geom_abs::GeomAbs_JoinType;
+        type GeomAbs_Shape = crate::geom_abs::GeomAbs_Shape;
         type TopTools_ListOfShape = crate::top_tools::TopTools_ListOfShape;
         type Message_ProgressRange = crate::message::Message_ProgressRange;
         type Handle_Law_Function = crate::law::Handle_Law_Function;
@@ -77,6 +82,27 @@ mod inner {
             spine: &TopoDS_Wire,
         ) -> UniquePtr<BRepOffsetAPI_MakePipeShell>;
         pub fn SetMode(self: Pin<&mut BRepOffsetAPI_MakePipeShell>, is_frenet: bool);
+        pub fn SetDiscreteMode(self: Pin<&mut BRepOffsetAPI_MakePipeShell>);
+        #[rust_name = "set_mode_ax2"]
+        pub fn SetMode(self: Pin<&mut BRepOffsetAPI_MakePipeShell>, axe: &gp_Ax2);
+        #[rust_name = "set_mode_binormal"]
+        pub fn SetMode(self: Pin<&mut BRepOffsetAPI_MakePipeShell>, binormal: &gp_Dir);
+        pub fn SetTransitionMode(
+            self: Pin<&mut BRepOffsetAPI_MakePipeShell>,
+            mode: BRepBuilderAPI_TransitionMode,
+        );
+        pub fn SetTolerance(
+            self: Pin<&mut BRepOffsetAPI_MakePipeShell>,
+            tol3d: f64,
+            bound_tol: f64,
+            tol_angular: f64,
+        );
+        pub fn SetMaxDegree(self: Pin<&mut BRepOffsetAPI_MakePipeShell>, new_max_degree: i32);
+        pub fn SetMaxSegments(self: Pin<&mut BRepOffsetAPI_MakePipeShell>, new_max_segments: i32);
+        pub fn SetForceApproxC1(
+            self: Pin<&mut BRepOffsetAPI_MakePipeShell>,
+            force_approx_c1: bool,
+        );
         pub fn Add(
             self: Pin<&mut BRepOffsetAPI_MakePipeShell>,
             profile: &TopoDS_Shape,
@@ -90,17 +116,43 @@ mod inner {
             with_contact: bool,
             with_correction: bool,
         );
+        pub fn IsReady(self: &BRepOffsetAPI_MakePipeShell) -> bool;
         pub fn Build(self: Pin<&mut BRepOffsetAPI_MakePipeShell>, progress: &Message_ProgressRange);
+        pub fn IsDone(self: &BRepOffsetAPI_MakePipeShell) -> bool;
         pub fn MakeSolid(self: Pin<&mut BRepOffsetAPI_MakePipeShell>) -> bool;
         pub fn Shape(self: Pin<&mut BRepOffsetAPI_MakePipeShell>) -> &TopoDS_Shape;
+        pub fn BRepOffsetAPI_MakePipeShell_FirstShape(
+            pipe: Pin<&mut BRepOffsetAPI_MakePipeShell>,
+        ) -> UniquePtr<TopoDS_Shape>;
+        pub fn BRepOffsetAPI_MakePipeShell_LastShape(
+            pipe: Pin<&mut BRepOffsetAPI_MakePipeShell>,
+        ) -> UniquePtr<TopoDS_Shape>;
 
         type BRepOffsetAPI_ThruSections;
         #[cxx_name = "construct_unique"]
         pub fn BRepOffsetAPI_ThruSections_new(
             is_solid: bool,
         ) -> UniquePtr<BRepOffsetAPI_ThruSections>;
+        #[cxx_name = "construct_unique"]
+        pub fn BRepOffsetAPI_ThruSections_new_ruled(
+            is_solid: bool,
+            ruled: bool,
+            pres3d: f64,
+        ) -> UniquePtr<BRepOffsetAPI_ThruSections>;
+        pub fn Init(
+            self: Pin<&mut BRepOffsetAPI_ThruSections>,
+            is_solid: bool,
+            ruled: bool,
+            pres3d: f64,
+        );
         pub fn AddWire(self: Pin<&mut BRepOffsetAPI_ThruSections>, wire: &TopoDS_Wire);
+        pub fn AddVertex(self: Pin<&mut BRepOffsetAPI_ThruSections>, vertex: &TopoDS_Vertex);
         pub fn CheckCompatibility(self: Pin<&mut BRepOffsetAPI_ThruSections>, check: bool);
+        pub fn SetSmoothing(self: Pin<&mut BRepOffsetAPI_ThruSections>, use_smoothing: bool);
+        pub fn SetContinuity(self: Pin<&mut BRepOffsetAPI_ThruSections>, c: GeomAbs_Shape);
+        pub fn SetMaxDegree(self: Pin<&mut BRepOffsetAPI_ThruSections>, max_deg: i32);
+        pub fn FirstShape(self: &BRepOffsetAPI_ThruSections) -> &TopoDS_Shape;
+        pub fn LastShape(self: &BRepOffsetAPI_ThruSections) -> &TopoDS_Shape;
         pub fn Shape(self: Pin<&mut BRepOffsetAPI_ThruSections>) -> &TopoDS_Shape;
         pub fn Build(self: Pin<&mut BRepOffsetAPI_ThruSections>, progress: &Message_ProgressRange);
         pub fn IsDone(self: &BRepOffsetAPI_ThruSections) -> bool;

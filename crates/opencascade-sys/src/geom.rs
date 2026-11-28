@@ -7,6 +7,7 @@ mod inner {
 
         type gp_Ax3 = crate::gp::gp_Ax3;
         type gp_Pnt = crate::gp::gp_Pnt;
+        type gp_Vec = crate::gp::gp_Vec;
         type TColgp_Array2OfPnt = crate::t_col_gp::TColgp_Array2OfPnt;
         type TColgp_HArray1OfPnt = crate::t_col_gp::TColgp_HArray1OfPnt;
         type Handle_Standard_Type = crate::standard::Handle_Standard_Type;
@@ -15,6 +16,14 @@ mod inner {
         type Handle_Geom_Curve;
         pub fn IsNull(self: &Handle_Geom_Curve) -> bool;
         pub fn HandleGeomCurve_Value(curve: &Handle_Geom_Curve, u: f64) -> UniquePtr<gp_Pnt>;
+        pub fn HandleGeomCurve_FirstParameter(curve: &Handle_Geom_Curve) -> f64;
+        pub fn HandleGeomCurve_LastParameter(curve: &Handle_Geom_Curve) -> f64;
+        pub fn HandleGeomCurve_D1(
+            curve: &Handle_Geom_Curve,
+            u: f64,
+            p: Pin<&mut gp_Pnt>,
+            v1: Pin<&mut gp_Vec>,
+        );
 
         type Handle_Geom_BSplineCurve;
         pub fn IsNull(self: &Handle_Geom_BSplineCurve) -> bool;

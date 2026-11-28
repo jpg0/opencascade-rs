@@ -6,6 +6,12 @@ mod inner {
         include!("opencascade-sys/include/shape_upgrade.hxx");
 
         type TopoDS_Shape = crate::topo_ds::TopoDS_Shape;
+        type TopoDS_Face = crate::topo_ds::TopoDS_Face;
+
+        pub fn ShapeFix_Shape_fix(shape: &TopoDS_Shape) -> UniquePtr<TopoDS_Shape>;
+        pub fn ShapeFix_Face_fix(face: &TopoDS_Face) -> UniquePtr<TopoDS_Shape>;
+        pub fn BRepCheck_is_valid(shape: &TopoDS_Shape) -> bool;
+        pub fn BRepTools_clean(shape: &TopoDS_Shape);
 
         type ShapeUpgrade_UnifySameDomain;
         #[cxx_name = "construct_unique"]

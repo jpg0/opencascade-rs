@@ -64,6 +64,14 @@ mod inner {
         ) -> UniquePtr<BRepFilletAPI_MakeChamfer>;
         #[rust_name = "add_edge"]
         pub fn Add(self: Pin<&mut BRepFilletAPI_MakeChamfer>, distance: f64, edge: &TopoDS_Edge);
+        #[rust_name = "add_edge_two_dist"]
+        pub fn Add(
+            self: Pin<&mut BRepFilletAPI_MakeChamfer>,
+            dis1: f64,
+            dis2: f64,
+            edge: &TopoDS_Edge,
+            face: &TopoDS_Face,
+        );
         pub fn Shape(self: Pin<&mut BRepFilletAPI_MakeChamfer>) -> &TopoDS_Shape;
         pub fn Build(self: Pin<&mut BRepFilletAPI_MakeChamfer>, progress: &Message_ProgressRange);
         pub fn IsDone(self: &BRepFilletAPI_MakeChamfer) -> bool;

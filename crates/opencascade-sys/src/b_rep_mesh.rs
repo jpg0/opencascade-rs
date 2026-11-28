@@ -19,6 +19,16 @@ mod inner {
             angular: f64,
             relative: bool,
         ) -> UniquePtr<BRepMesh_IncrementalMesh>;
+        fn IncrementalMesh_new_params(
+            shape: &TopoDS_Shape,
+            linear: f64,
+            angular: f64,
+            relative: bool,
+            min_size: f64,
+            adjust_min_size: bool,
+            use_delabella: bool,
+        ) -> UniquePtr<BRepMesh_IncrementalMesh>;
+        fn GetStatusFlags(self: &BRepMesh_IncrementalMesh) -> i32;
         fn Shape(self: &BRepMesh_IncrementalMesh) -> &TopoDS_Shape;
         fn IsDone(self: &BRepMesh_IncrementalMesh) -> bool;
     }

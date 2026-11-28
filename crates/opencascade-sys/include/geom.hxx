@@ -42,4 +42,16 @@ inline std::unique_ptr<gp_Pnt> HandleGeomCurve_Value(const Handle_Geom_Curve &cu
   return std::unique_ptr<gp_Pnt>(new gp_Pnt(curve->Value(U)));
 }
 
+inline Standard_Real HandleGeomCurve_FirstParameter(const Handle_Geom_Curve &curve) {
+  return curve->FirstParameter();
+}
+
+inline Standard_Real HandleGeomCurve_LastParameter(const Handle_Geom_Curve &curve) {
+  return curve->LastParameter();
+}
+
+inline void HandleGeomCurve_D1(const Handle_Geom_Curve &curve, const Standard_Real U, gp_Pnt &P, gp_Vec &V1) {
+  curve->D1(U, P, V1);
+}
+
 inline const Handle_Standard_Type &DynamicType(const Handle_Geom_Surface &surface) { return surface->DynamicType(); }

@@ -2,8 +2,18 @@ pub use inner::*;
 
 #[cxx::bridge]
 mod inner {
+    #[derive(Debug)]
+    #[repr(u32)]
+    pub enum BRepBuilderAPI_TransitionMode {
+        BRepBuilderAPI_Transformed,
+        BRepBuilderAPI_RightCorner,
+        BRepBuilderAPI_RoundCorner,
+    }
+
     unsafe extern "C++" {
         include!("opencascade-sys/include/b_rep_builder_api.hxx");
+
+        type BRepBuilderAPI_TransitionMode;
 
         type gp_Pnt = crate::gp::gp_Pnt;
         type gp_Circ = crate::gp::gp_Circ;
