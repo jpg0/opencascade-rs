@@ -40,6 +40,7 @@ fn main() {
     let target = std::env::var("TARGET").expect("No TARGET environment variable defined");
     let is_windows = target.to_lowercase().contains("windows");
     let is_windows_gnu = target.to_lowercase().contains("windows-gnu");
+    let is_windows_msvc = target.to_lowercase().contains("windows-msvc");
 
     let occt_config = OcctConfig::detect();
 
@@ -111,9 +112,14 @@ fn main() {
         build.include(current.parent().unwrap());
     }
 
+    if is_windows_msvc {
+        build.flag("/std:c++17");
+    } else {
+        build.flag_if_supported("-std=c++17");
+    }
+
     build
         .cpp(true)
-        .flag_if_supported("-std=c++17")
         .define("_USE_MATH_DEFINES", "TRUE")
         .include(occt_config.include_dir)
         .include("include")

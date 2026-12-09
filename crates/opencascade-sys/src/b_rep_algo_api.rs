@@ -29,6 +29,15 @@ mod inner {
         pub fn BRepAlgoAPI_Fuse_set_fuzzy_value(shape: Pin<&mut BRepAlgoAPI_Fuse>, value: f64);
         #[cxx_name = "BRepAlgoAPI_Fuse_SetRunParallel"]
         pub fn BRepAlgoAPI_Fuse_set_run_parallel(shape: Pin<&mut BRepAlgoAPI_Fuse>, flag: bool);
+        pub fn BRepAlgoAPI_Fuse_empty() -> UniquePtr<BRepAlgoAPI_Fuse>;
+        pub fn BRepAlgoAPI_Fuse_SetArguments(
+            shape: Pin<&mut BRepAlgoAPI_Fuse>,
+            args: &TopTools_ListOfShape,
+        );
+        pub fn BRepAlgoAPI_Fuse_SetTools(
+            shape: Pin<&mut BRepAlgoAPI_Fuse>,
+            tools: &TopTools_ListOfShape,
+        );
 
         type BRepAlgoAPI_Cut;
         #[cxx_name = "construct_unique"]
@@ -50,6 +59,15 @@ mod inner {
         pub fn BRepAlgoAPI_Cut_set_fuzzy_value(shape: Pin<&mut BRepAlgoAPI_Cut>, value: f64);
         #[cxx_name = "BRepAlgoAPI_Cut_SetRunParallel"]
         pub fn BRepAlgoAPI_Cut_set_run_parallel(shape: Pin<&mut BRepAlgoAPI_Cut>, flag: bool);
+        pub fn BRepAlgoAPI_Cut_empty() -> UniquePtr<BRepAlgoAPI_Cut>;
+        pub fn BRepAlgoAPI_Cut_SetArguments(
+            shape: Pin<&mut BRepAlgoAPI_Cut>,
+            args: &TopTools_ListOfShape,
+        );
+        pub fn BRepAlgoAPI_Cut_SetTools(
+            shape: Pin<&mut BRepAlgoAPI_Cut>,
+            tools: &TopTools_ListOfShape,
+        );
 
         type BRepAlgoAPI_Common;
         #[cxx_name = "construct_unique"]
