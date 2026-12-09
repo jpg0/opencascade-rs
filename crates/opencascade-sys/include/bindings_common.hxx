@@ -45,7 +45,6 @@ typedef opencascade::handle<Geom2d_Ellipse> Handle_Geom2d_Ellipse;
 typedef opencascade::handle<Geom2d_TrimmedCurve> Handle_Geom2d_TrimmedCurve;
 typedef opencascade::handle<Law_Function> Handle_Law_Function;
 typedef opencascade::handle<Poly_Triangulation> Handle_Poly_Triangulation;
-typedef opencascade::handle<Standard_Type> Handle_Standard_Type;
 typedef opencascade::handle<TColgp_HArray1OfPnt> Handle_TColgp_HArray1OfPnt;
 typedef opencascade::handle<TopTools_HSequenceOfShape> Handle_TopTools_HSequenceOfShape;
 #endif
